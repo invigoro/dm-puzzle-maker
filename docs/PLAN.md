@@ -54,6 +54,13 @@ and Stele's links are: JSON, deflate-raw compressed and base64url encoded. Each 
 - A link that doesn't hold a puzzle this site knows opens a page that says so.
 - A player link should fit in a Discord message (2,000 characters). So it holds no uploaded images:
   pictures are named from the built-in icon sets.
+- **Another site depends on these links.** A dungeon builder for game masters, not published yet,
+  makes and reads them itself, so changing any of this breaks it without a sound:
+  - the packing, and `{ v: 1, kind, data }`
+  - each kind's id
+  - a maker link whose data is only `{ v: 1, words: { title, intro } }` opens in every kind, with the
+    rest as a new puzzle has it. A maze or a trapped floor can also give its `width` and `height`.
+  - the title is at `data.words.title` in both links
 
 ### Kinds of puzzle
 
